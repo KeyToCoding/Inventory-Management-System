@@ -1,7 +1,7 @@
 <div align="center">
 
 # 📦 QR Inventory Mate
-### *The Next-Generation QR & Barcode Inventory Management and Smart Billing System*
+### *Full-stack inventory, barcode scanning and billing for an SHG outlet project*
 
 [![React](https://img.shields.io/badge/React-18.3-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -10,7 +10,6 @@
 [![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-Components-000000?style=for-the-badge&logo=shadcnui&logoColor=white)](https://ui.shadcn.com/)
 [![Node.js](https://img.shields.io/badge/Node.js-22.x-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-4.18-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](./LICENSE)
 
 <br/>
 
@@ -19,6 +18,10 @@
 </div>
 
 ---
+
+## Project context
+
+Developed and implemented with a teammate for a proposed Self-Help Group outlet at Ayodhya airport, as part of my Collector Office Ayodhya experience. The outlet did not begin product sales, so this repository demonstrates the software implementation rather than measured sales impact.
 
 ## 📖 Overview
 
@@ -47,7 +50,7 @@
 ---
 
 ### 3. 📷 Smart Barcode Scanner & Rapid Checkout
-> Point-and-shoot camera barcode scanner paired with manual SKU/product lookup, live cart calculation, dynamic tax (10%), and one-click payment processing.
+> Point-and-shoot camera barcode scanner paired with manual SKU/product lookup, live cart calculation, dynamic tax (10%), and invoice creation and payment-status tracking.
 
 <div align="center">
   <img src="./screenshots/billing-scanner.png" alt="Barcode Scanner and Billing" width="100%" />
@@ -75,7 +78,7 @@
 
 ## ✨ Key Features
 
-- **⚡ Blazing Fast Architecture**: Powered by Vite and React 18 for instant hot module reloading and sub-second page loads.
+- **React + Vite frontend**: Component-based screens with a development build pipeline.
 - **📷 Camera Barcode Scanner**: Built-in camera scanner with real-time barcode decoding and automatic cart addition.
 - **⌨️ Instant Product Lookup**: Fast manual SKU and product search fallback for quick checkout.
 - **🧾 Automated Billing & Tax Engine**: Real-time subtotal, GST/tax computation, and single-click checkout with automatic stock deduction.
@@ -127,9 +130,13 @@ npm install
 cd ..
 ```
 
-### 4. Start the Application
+### 4. Backend configuration
 
-#### Option A: Start Both Services
+For MongoDB mode, set `MONGODB_URI` in `backend/.env`. Without a connection the server uses its local JSON fallback. Review the backend configuration and account setup before deployment; local demo behaviour does not establish production readiness.
+
+### 5. Start the Application
+
+#### Start Both Services
 Open two terminal tabs:
 
 **Terminal 1 (Backend API on Port 5000):**
@@ -237,12 +244,6 @@ Contributions are always welcome!
 3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to the Branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
-
----
-
-## 📄 License
-
-Distributed under the **MIT License**. See [`LICENSE`](./LICENSE) for more details.
 
 ---
 
