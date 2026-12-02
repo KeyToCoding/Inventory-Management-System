@@ -1,0 +1,48 @@
+erDiagram
+    USER ||--o{ INVOICE : creates
+    USER o|--o{ INVOICE : customer
+    INVOICE ||--o{ INVOICE_ITEM : embeds
+    PRODUCT ||--o{ INVOICE_ITEM : referenced_by
+    USER ||--o{ BILLING : owns
+    BILLING ||--o{ BILLING_ITEM : embeds
+    USER {
+        ObjectId _id PK
+        string email UK
+        string password
+        string role
+    }
+    PRODUCT {
+        ObjectId _id PK
+        string productId UK
+        string name
+        string category
+        number price
+        number stock
+    }
+    INVOICE {
+        string invoiceNumber UK
+        ObjectId createdBy FK
+        ObjectId customer FK
+        number amount
+        string status
+        date paymentDate
+    }
+    INVOICE_ITEM {
+        ObjectId productId FK
+        number quantity
+        number price
+    }
+    BILLING {
+        ObjectId user FK
+        string invoiceNumber UK
+        number subtotal
+        number tax
+        number total
+        string status
+    }
+    BILLING_ITEM {
+        string description
+        number quantity
+        number unitPrice
+        number amount
+    }

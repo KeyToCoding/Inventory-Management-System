@@ -1,0 +1,5 @@
+flowchart TD
+    Browser("Retail workstation · Browser") -->|HTTPS · HTML and static assets| Vercel("Vercel · Vite SPA with index.html rewrite")
+    Browser -->|HTTPS · VITE_API_URL| Render("Render API origin · Node.js / Express")
+    Render -->|MONGODB_URI at startup| Mongo[("MongoDB · Atlas-compatible connection")]
+    Render -.->|Fallback on startup failure| Disk[("API host disk · backend/data/db.json")]

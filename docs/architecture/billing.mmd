@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor Staff
+    participant UI as Scanner / cart
+    participant API as Invoice route
+    participant Products as Product model
+    participant Invoices as Invoice model
+    Staff->>UI: Enter product code and quantity
+    UI->>API: POST /billing/invoices with bearer token
+    loop Each cart line
+        API->>Products: Find product by database ID
+        alt Missing product or insufficient stock
+            API-->>UI: Return error and stop checkout
+            Note over API,Products: Earlier stock writes can persist
+        else Stock available
+            API->>Products: Deduct quantity and save
+        end
+    end
+    opt All stock writes succeed
+        API->>Invoices: Save invoice and read populated details
+        API-->>UI: 201 with invoice
+        UI-->>Staff: Display printable receipt
+    end
