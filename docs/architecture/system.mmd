@@ -1,0 +1,37 @@
+flowchart TB
+    People("Administrator · Cashier / staff"):::slate
+    subgraph UI["BROWSER  /  React · TypeScript · Vite"]
+      direction TB
+      Router("React Router · Auth and Product contexts"):::blue
+      Views("Dashboard and inventory · User administration"):::blue
+      POS("Barcode entry · Cart · Invoice and receipt"):::blue
+      Client("Axios services"):::blue
+      Router --> Views & POS
+      Views & POS --> Client
+    end
+    People --> Router
+    subgraph API["API HOST  /  Node.js · Express"]
+      Start("Express selects a router at startup"):::teal
+      Routes("Auth and users · Products · Billing"):::teal
+      Guard("JWT checks · Admin checks on selected routes"):::amber
+      Logic("Route validation and stock updates"):::teal
+      Models("Mongoose · User, Product, Invoice, Billing"):::purple
+      Hash("User model · bcrypt password hashing"):::amber
+      Local("Local router · File reads and writes"):::gray
+      Start -->|MongoDB connected| Routes
+      Routes -->|Protected endpoints| Guard --> Logic
+      Routes -->|Public login or registration| Hash
+      Logic --> Models
+      Hash --- Models
+      Start -->|Connection unavailable| Local
+    end
+    Client -->|HTTPS REST · JSON| Start
+    Models --> DB[("MongoDB · Atlas via configured URI")]:::green
+    Local --> File[("Server disk · db.json")]:::gray
+    classDef slate fill:#334155,stroke:#1e293b,color:#fff
+    classDef blue fill:#e3efff,stroke:#5389c9,color:#183d6b
+    classDef teal fill:#d7f3ec,stroke:#408f83,color:#124f48
+    classDef amber fill:#fff0c9,stroke:#c2993f,color:#66460c
+    classDef purple fill:#ede8fc,stroke:#997fc8,color:#49386b
+    classDef green fill:#ddf5d9,stroke:#6a9b60,color:#254b24
+    classDef gray fill:#edf0f3,stroke:#8b959f,color:#35414d

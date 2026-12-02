@@ -1,0 +1,12 @@
+flowchart TD
+    Login("Email and password") --> Verify{"User exists and bcrypt matches?"}
+    Verify -->|No| Reject("Reject login")
+    Verify -->|Yes| JWT("Issue 24-hour JWT with user ID and role")
+    JWT --> Client("Axios adds bearer token")
+    Client --> Valid{"JWT valid?"}
+    Valid -->|No| Deny("401 · Client clears stored token")
+    Valid -->|Yes| Rule{"Admin middleware on this route?"}
+    Rule -->|No| Handler("Run route handler")
+    Rule -->|Yes| Admin{"Role is admin?"}
+    Admin -->|Yes| Handler
+    Admin -->|No| Forbidden("403 · Access denied")
